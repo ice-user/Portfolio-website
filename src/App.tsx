@@ -42,12 +42,12 @@ import {
 const STACK_TAB_LABELS = ['Research', 'LLMs', 'ML', 'Systems'];
 
 export function App() {
-  // Dark-first Obsidian Slate aesthetic with optional Light toggle
+  // Light-first warm alabaster aesthetic with optional Dark toggle
   const [dark, setDark] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
-    const saved = window.localStorage.getItem('ysc-theme-v2');
+    if (typeof window === 'undefined') return false;
+    const saved = window.localStorage.getItem('ysc-theme-v3');
     if (saved) return saved === 'dark';
-    return true;
+    return false;
   });
 
   const [lens, setLens] = useState<Lens>('all');
@@ -60,7 +60,7 @@ export function App() {
     const root = document.documentElement;
     if (dark) root.classList.add('dark');
     else root.classList.remove('dark');
-    window.localStorage.setItem('ysc-theme-v2', dark ? 'dark' : 'light');
+    window.localStorage.setItem('ysc-theme-v3', dark ? 'dark' : 'light');
   }, [dark]);
 
   useEffect(() => {
@@ -80,7 +80,7 @@ export function App() {
     window.setTimeout(() => setCopiedEmail(false), 2200);
   }, []);
 
-  const topoColor = dark ? '#38707e' : '#968e7e';
+  const topoColor = dark ? '#38707e' : '#8a8272';
   const activeSkillGroup = SKILL_GROUPS[stackTab] ?? SKILL_GROUPS[0];
 
   return (
