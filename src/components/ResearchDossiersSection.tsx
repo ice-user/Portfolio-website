@@ -172,8 +172,8 @@ export function ResearchDossiersSection({
                   onSelect: () => openExternal('https://github.com/ice-user/amv-gen'),
                 },
                 {
-                  label: 'Open PI-RAFT-INSAT',
-                  onSelect: () => openExternal('https://github.com/ice-user/PI-RAFT-INSAT'),
+                  label: 'GitHub (@ice-user)',
+                  onSelect: () => openExternal(PROFILE.github),
                 },
               ]}
             />
@@ -237,13 +237,17 @@ export function ResearchDossiersSection({
               }}
               menu={[
                 {
-                  label: 'Jump to Lab Audits',
-                  onSelect: () =>
-                    document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' }),
+                  label: 'quinn-rs PR #2423',
+                  onSelect: () => openExternal('https://github.com/quinn-rs/quinn/pull/2423'),
                 },
                 {
-                  label: 'GitHub (@ice-user)',
-                  onSelect: () => openExternal(PROFILE.github),
+                  label: 'CodeGraphContext #449',
+                  onSelect: () =>
+                    openExternal('https://github.com/CodeGraphContext/CodeGraphContext/pull/449'),
+                },
+                {
+                  label: 'arnio PR #1033',
+                  onSelect: () => openExternal('https://github.com/im-anishraj/arnio/pull/1033'),
                 },
                 {
                   label: 'Copy Email Address',

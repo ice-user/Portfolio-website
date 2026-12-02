@@ -198,8 +198,6 @@ export const WORK_ITEMS: WorkItem[] = [
     statusBadge: 'Manuscript in Prep · Mausam',
     repoUrl: 'https://github.com/ice-user/amv-gen',
     repoLabel: 'ice-user/amv-gen',
-    secondaryRepoUrl: 'https://github.com/ice-user/PI-RAFT-INSAT',
-    secondaryRepoLabel: 'PI-RAFT-INSAT',
     media: [
       {
         label: 'Physics-Refined TIR1',
@@ -626,6 +624,61 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Engineered a Python / PySide6 validation suite featuring four live diagnostic dashboards, an interactive UART frame editor, 1 Mbps UART communication, and Modbus protocol support.',
     ],
     stack: ['Python', 'PySide6', 'UART (1 Mbps)', 'Modbus', 'Embedded Systems'],
+  },
+];
+
+export interface OssContribution {
+  repo: string;
+  pr: string;
+  url: string;
+  date: string;
+  badge: string;
+  detail: string;
+}
+
+export const OSS_CONTRIBUTIONS: OssContribution[] = [
+  {
+    repo: 'Intugle/data-tools',
+    pr: 'PR #155',
+    url: 'https://github.com/Intugle/data-tools/pull/155',
+    date: 'Nov 2025',
+    badge: '#2 Sprint',
+    detail: 'Merged full SQLite adapter (SQL execution, DataFrame conversion, profiling, table creation) with tests.',
+  },
+  {
+    repo: 'quinn-rs/quinn',
+    pr: 'PR #2423',
+    url: 'https://github.com/quinn-rs/quinn/pull/2423',
+    date: 'Oct 2025',
+    badge: 'Rust · QUIC',
+    detail: 'Fixed 32-bit (i386) Debian CI floating-point rounding failure in connection pacing tests (±1 ns tolerance).',
+  },
+  {
+    repo: 'CodeGraphContext',
+    pr: 'PR #449',
+    url: 'https://github.com/CodeGraphContext/CodeGraphContext/pull/449',
+    date: 'Jan 2026',
+    badge: 'MCP · Python',
+    detail: 'Added Windows runtime guard for FalkorDB and fixed conditional dependency packaging.',
+  },
+  {
+    repo: 'im-anishraj/arnio',
+    pr: 'PR #1033 & #341',
+    url: 'https://github.com/im-anishraj/arnio/pull/1033',
+    date: 'May 2026',
+    badge: '2 Merged PRs',
+    detail: 'Added Apache Arrow API & dtype detection (#1033) and made the custom pipeline step registry thread-safe (#341).',
+  },
+];
+
+export const HONORS = [
+  {
+    title: 'Amazon ML Challenge 2026',
+    badge: 'Top 1000 Team',
+  },
+  {
+    title: 'HackData 2025 (SNU)',
+    badge: 'Top 5 Finalist',
   },
 ];
 

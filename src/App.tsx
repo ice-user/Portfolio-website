@@ -19,8 +19,9 @@ import {
 } from 'lucide-react';
 import {
   EXPERIENCES,
+  HONORS,
   NEGATIVE_RESULTS,
-  OPEN_SOURCE_AND_AWARDS,
+  OSS_CONTRIBUTIONS,
   PROFILE,
   SKILL_GROUPS,
   type Lens,
@@ -387,29 +388,55 @@ export function App() {
               {/* Tile D (4 cols): Open Source & Honors */}
               <SpotlightBentoCard glow="amber" delay={0.18} className="lg:col-span-4 p-6">
                 <div className="flex flex-col h-full gap-4">
-                  <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider text-[var(--accent-amber)]">
-                    <Award className="w-3.5 h-3.5" />
-                    Open Source &amp; Honors
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-wider text-[var(--accent-amber)]">
+                      <GitPullRequest className="w-3.5 h-3.5" />
+                      Open Source &amp; Honors
+                    </div>
+                    <span className="font-mono-tech text-[10px] text-[var(--ink-faint)]">
+                      5 MERGED PRS
+                    </span>
                   </div>
 
-                  <div className="space-y-3.5">
-                    {OPEN_SOURCE_AND_AWARDS.map((item) => (
-                      <div key={item.title} className="space-y-1">
+                  <div className="space-y-3">
+                    {OSS_CONTRIBUTIONS.map((item) => (
+                      <a
+                        key={item.url}
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group/pr block rounded-xl p-2.5 -mx-2.5 hover:bg-[var(--bg-subtle)] transition-colors space-y-1"
+                      >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[var(--ink)]">
-                            {item.kind === 'Open Source' && (
-                              <GitPullRequest className="w-3.5 h-3.5 text-[var(--accent-teal)] shrink-0" />
-                            )}
-                            {item.title}
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink)] group-hover/pr:text-[var(--accent-teal)] transition-colors truncate">
+                            {item.repo}
+                            <span className="font-mono-tech text-[10px] font-normal text-[var(--ink-faint)]">
+                              {item.pr}
+                            </span>
+                            <ArrowUpRight className="w-3 h-3 text-[var(--ink-faint)] group-hover/pr:text-[var(--accent-teal)] shrink-0" />
                           </span>
                           <span className="font-mono-tech text-[10px] px-2 py-0.5 rounded-full bg-[var(--bg-subtle)] border border-[var(--border)] text-[var(--ink-muted)] shrink-0">
                             {item.badge}
                           </span>
                         </div>
-                        <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
+                        <p className="text-[11px] text-[var(--ink-muted)] leading-relaxed">
                           {item.detail}
                         </p>
-                      </div>
+                      </a>
+                    ))}
+                  </div>
+
+                  {/* Compact Honors Footer Strip */}
+                  <div className="pt-3 mt-auto border-t border-[var(--border)] flex flex-wrap items-center gap-2">
+                    {HONORS.map((h) => (
+                      <span
+                        key={h.title}
+                        className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] px-2.5 py-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border)] text-[var(--ink)]"
+                      >
+                        <Award className="w-3 h-3 text-[var(--accent-amber)] shrink-0" />
+                        <span>{h.title}</span>
+                        <span className="text-[var(--ink-faint)]">· {h.badge}</span>
+                      </span>
                     ))}
                   </div>
                 </div>
