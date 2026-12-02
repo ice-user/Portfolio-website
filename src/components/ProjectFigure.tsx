@@ -1,4 +1,5 @@
 import type { WorkItem } from '@/data/profile';
+import { assetUrl } from '@/lib/utils';
 
 interface Props {
   item: WorkItem;
@@ -21,7 +22,7 @@ export function ProjectFigure({ item, compact = false }: Props) {
         }`}
       >
         <img
-          src={lead.src}
+          src={assetUrl(lead.src)}
           alt={lead.alt}
           loading="lazy"
           className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"

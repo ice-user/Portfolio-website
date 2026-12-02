@@ -5,6 +5,7 @@ import GlassFolder, { type FolderFile } from '@/components/ui/glass-folder-cards
 import { ProjectFigure } from '@/components/ProjectFigure';
 import { AmbientAurora, SpotlightBentoCard } from '@/components/ui/motion-primitives';
 import { PROFILE, WORK_ITEMS, type Lens, type WorkItem } from '@/data/profile';
+import { assetUrl } from '@/lib/utils';
 
 interface Props {
   dark: boolean;
@@ -28,13 +29,13 @@ const RESEARCH_FILES: (FolderFile & { workId?: string })[] = [
   {
     name: 'INSAT WV Winds',
     meta: '5.2 m/s · ERA5',
-    image: '/images/projects/imd-wv-refined.png',
+    image: assetUrl('/images/projects/imd-wv-refined.png'),
     workId: 'imd-windflow',
   },
   {
     name: 'INSAT TIR1 Cyclone',
     meta: '4.9 m/s · 27 Oct',
-    image: '/images/projects/imd-tir1-refined.png',
+    image: assetUrl('/images/projects/imd-tir1-refined.png'),
     workId: 'imd-windflow',
   },
 ];
@@ -44,19 +45,19 @@ const SYSTEMS_FILES: (FolderFile & { workId?: string })[] = [
   {
     name: 'Triage Desk Inbox',
     meta: '20 ms · 80.5%',
-    image: '/images/projects/triage-inbox.png',
+    image: assetUrl('/images/projects/triage-inbox.png'),
     workId: 'triage-desk',
   },
   {
     name: 'Sahayak Rule Trace',
     meta: '3.8 s · 977 tests',
-    image: '/images/projects/sahayak-trace.png',
+    image: assetUrl('/images/projects/sahayak-trace.png'),
     workId: 'sahayak',
   },
   {
     name: 'Sahayak Hindi Chat',
     meta: '76.9% F1 · 1.7B',
-    image: '/images/projects/sahayak-hindi-chat.png',
+    image: assetUrl('/images/projects/sahayak-hindi-chat.png'),
     workId: 'sahayak',
   },
 ];
@@ -76,7 +77,7 @@ const ARCHIVE_FILES: (FolderFile & { workId?: string; scrollTo?: string })[] = [
   {
     name: 'Triage Eval Audit',
     meta: '−13 pt leakage',
-    image: '/images/projects/triage-about.png',
+    image: assetUrl('/images/projects/triage-about.png'),
     workId: 'triage-desk',
   },
 ];

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { PROFILE, type WorkItem } from '@/data/profile';
 import { ProjectFigure } from '@/components/ProjectFigure';
+import { assetUrl } from '@/lib/utils';
 
 interface Props {
   item: WorkItem | null;
@@ -136,7 +137,7 @@ export function WorkDetailModal({ item, onClose }: Props) {
                     ))}
                   </div>
                   <a
-                    href={activeMedia.src}
+                    href={assetUrl(activeMedia.src)}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -150,7 +151,7 @@ export function WorkDetailModal({ item, onClose }: Props) {
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={activeMedia.src}
-                      src={activeMedia.src}
+                      src={assetUrl(activeMedia.src)}
                       alt={activeMedia.alt}
                       initial={{ opacity: 0.25, scale: 0.99 }}
                       animate={{ opacity: 1, scale: 1 }}
