@@ -29,13 +29,13 @@ const RESEARCH_FILES: (FolderFile & { workId?: string })[] = [
   {
     name: 'INSAT WV Winds',
     meta: '5.2 m/s · ERA5',
-    image: assetUrl('/images/projects/imd-wv-refined.png'),
+    image: assetUrl('/images/projects/imd-wv-refined-thumb.webp'),
     workId: 'imd-windflow',
   },
   {
     name: 'INSAT TIR1 Cyclone',
     meta: '4.9 m/s · 27 Oct',
-    image: assetUrl('/images/projects/imd-tir1-refined.png'),
+    image: assetUrl('/images/projects/imd-tir1-refined-thumb.webp'),
     workId: 'imd-windflow',
   },
 ];
@@ -45,19 +45,19 @@ const SYSTEMS_FILES: (FolderFile & { workId?: string })[] = [
   {
     name: 'Triage Desk Inbox',
     meta: '20 ms · 80.5%',
-    image: assetUrl('/images/projects/triage-inbox.png'),
+    image: assetUrl('/images/projects/triage-inbox-thumb.webp'),
     workId: 'triage-desk',
   },
   {
     name: 'Sahayak Rule Trace',
     meta: '3.8 s · 977 tests',
-    image: assetUrl('/images/projects/sahayak-trace.png'),
+    image: assetUrl('/images/projects/sahayak-trace-thumb.webp'),
     workId: 'sahayak',
   },
   {
     name: 'Sahayak Hindi Chat',
     meta: '76.9% F1 · 1.7B',
-    image: assetUrl('/images/projects/sahayak-hindi-chat.png'),
+    image: assetUrl('/images/projects/sahayak-hindi-chat-thumb.webp'),
     workId: 'sahayak',
   },
 ];
@@ -77,7 +77,7 @@ const ARCHIVE_FILES: (FolderFile & { workId?: string; scrollTo?: string })[] = [
   {
     name: 'Triage Eval Audit',
     meta: '−13 pt leakage',
-    image: assetUrl('/images/projects/triage-about.png'),
+    image: assetUrl('/images/projects/triage-about-thumb.webp'),
     workId: 'triage-desk',
   },
 ];

@@ -80,8 +80,8 @@
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .surface-solid {
@@ -113,11 +113,13 @@
 }
 
 .aurora-orb-a {
-  animation: orbFloatA 14s ease-in-out infinite;
+  will-change: transform;
+  animation: orbFloatA 16s ease-in-out infinite;
 }
 
 .aurora-orb-b {
-  animation: orbFloatB 17s ease-in-out infinite;
+  will-change: transform;
+  animation: orbFloatB 19s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

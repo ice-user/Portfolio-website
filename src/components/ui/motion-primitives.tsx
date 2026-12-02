@@ -15,15 +15,15 @@ import { cn } from '@/lib/utils';
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
+    stiffness: 260,
+    damping: 32,
     restDelta: 0.001,
   });
 
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-left pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-left pointer-events-none will-change-transform"
       style={{
         scaleX,
         background:
@@ -34,12 +34,12 @@ export function ScrollProgressBar() {
 }
 
 /**
- * Staggered blur-to-sharp word reveal for monumental display headings.
+ * Snappy staggered blur-to-sharp word reveal for monumental display headings.
  */
 export function BlurRevealText({
   text,
   className,
-  delay = 0.06,
+  delay = 0.02,
 }: {
   text: string;
   className?: string;
@@ -57,14 +57,14 @@ export function BlurRevealText({
       {words.map((word, idx) => (
         <motion.span
           key={`${word}-${idx}`}
-          initial={{ opacity: 0, y: 18, filter: 'blur(10px)' }}
+          initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{
-            duration: 0.65,
-            delay: delay + idx * 0.08,
+            duration: 0.42,
+            delay: delay + idx * 0.055,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="inline-block"
+          className="inline-block will-change-transform"
         >
           {word}
         </motion.span>
@@ -74,11 +74,11 @@ export function BlurRevealText({
 }
 
 /**
- * Magnetic wrapper that subtly pulls interactive pill buttons toward the cursor.
+ * Magnetic wrapper that crisply pulls interactive pill buttons toward the cursor.
  */
 export function Magnetic({
   children,
-  strength = 0.24,
+  strength = 0.22,
   className,
 }: {
   children: React.ReactNode;
@@ -88,8 +88,8 @@ export function Magnetic({
   const reduce = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 260, damping: 20, mass: 0.4 });
-  const sy = useSpring(y, { stiffness: 260, damping: 20, mass: 0.4 });
+  const sx = useSpring(x, { stiffness: 360, damping: 24, mass: 0.35 });
+  const sy = useSpring(y, { stiffness: 360, damping: 24, mass: 0.35 });
 
   if (reduce) {
     return <div className={cn('inline-flex', className)}>{children}</div>;
@@ -98,7 +98,7 @@ export function Magnetic({
   return (
     <motion.div
       style={{ x: sx, y: sy }}
-      className={cn('inline-flex', className)}
+      className={cn('inline-flex will-change-transform', className)}
       onPointerMove={(e) => {
         if (e.pointerType === 'touch') return;
         const rect = e.currentTarget.getBoundingClientRect();
@@ -118,7 +118,7 @@ export function Magnetic({
 }
 
 /**
- * Atmospheric Bento card with spring scroll reveal and pointer-tracking iridescent spotlight.
+ * Atmospheric Bento card with snappy spring scroll reveal and GPU-cheap spotlight glow.
  */
 export function SpotlightBentoCard({
   children,
@@ -144,18 +144,18 @@ export function SpotlightBentoCard({
         ? 'rgba(96, 165, 250, 0.14)'
         : 'var(--spotlight)';
 
-  const spotlightBg = useMotionTemplate`radial-gradient(380px circle at ${mx}px ${my}px, ${glowColor}, transparent 72%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(360px circle at ${mx}px ${my}px, ${glowColor}, transparent 70%)`;
 
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 22 }}
+      initial={reduce ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{
         type: 'spring',
-        stiffness: 190,
-        damping: 24,
-        delay,
+        stiffness: 280,
+        damping: 26,
+        delay: Math.min(delay, 0.14),
       }}
       onPointerMove={(e) => {
         if (e.pointerType === 'touch') return;
@@ -169,13 +169,13 @@ export function SpotlightBentoCard({
       }}
       onClick={onClick}
       className={cn(
-        'group relative surface-card rounded-3xl overflow-hidden transition-colors duration-300 hover:border-[var(--border-strong)]',
+        'group relative surface-card rounded-3xl overflow-hidden transition-colors duration-200 hover:border-[var(--border-strong)]',
         className
       )}
     >
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
         style={{ background: spotlightBg }}
       />
       <div className="relative z-10 h-full">{children}</div>
@@ -184,23 +184,28 @@ export function SpotlightBentoCard({
 }
 
 /**
- * Floating ambient iridescent aurora orbs (purely decorative, pointer-events-none).
+ * Pre-feathered radial-gradient aurora orbs (zero expensive CSS filter: blur() passes per frame).
  */
 export function AmbientAurora({
   variant = 'hero',
 }: {
   variant?: 'hero' | 'dossiers' | 'contact';
 }) {
+  const tealGrad =
+    'radial-gradient(circle, rgba(45,212,191,0.22) 0%, rgba(45,212,191,0.08) 38%, rgba(45,212,191,0) 72%)';
+  const amberGrad =
+    'radial-gradient(circle, rgba(251,146,60,0.18) 0%, rgba(251,146,60,0.06) 40%, rgba(251,146,60,0) 72%)';
+
   if (variant === 'dossiers') {
     return (
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="aurora-orb-a absolute -top-24 left-[12%] w-[420px] h-[420px] rounded-full blur-[110px] opacity-30 dark:opacity-25"
-          style={{ background: 'radial-gradient(circle, var(--accent-teal), transparent 70%)' }}
+          className="aurora-orb-a absolute -top-36 left-[6%] w-[640px] h-[640px] rounded-full"
+          style={{ background: tealGrad }}
         />
         <div
-          className="aurora-orb-b absolute -bottom-28 right-[10%] w-[440px] h-[440px] rounded-full blur-[120px] opacity-25 dark:opacity-22"
-          style={{ background: 'radial-gradient(circle, var(--accent-amber), transparent 70%)' }}
+          className="aurora-orb-b absolute -bottom-40 right-[4%] w-[680px] h-[680px] rounded-full"
+          style={{ background: amberGrad }}
         />
       </div>
     );
@@ -210,12 +215,12 @@ export function AmbientAurora({
     return (
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="aurora-orb-a absolute -top-20 -right-12 w-[340px] h-[340px] rounded-full blur-[95px] opacity-30 dark:opacity-25"
-          style={{ background: 'radial-gradient(circle, var(--accent-teal), transparent 70%)' }}
+          className="aurora-orb-a absolute -top-32 -right-24 w-[520px] h-[520px] rounded-full"
+          style={{ background: tealGrad }}
         />
         <div
-          className="aurora-orb-b absolute -bottom-24 left-[15%] w-[320px] h-[320px] rounded-full blur-[100px] opacity-20 dark:opacity-20"
-          style={{ background: 'radial-gradient(circle, var(--accent-amber), transparent 70%)' }}
+          className="aurora-orb-b absolute -bottom-36 left-[10%] w-[500px] h-[500px] rounded-full"
+          style={{ background: amberGrad }}
         />
       </div>
     );
@@ -224,12 +229,12 @@ export function AmbientAurora({
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <div
-        className="aurora-orb-a absolute top-[8%] left-[18%] w-[480px] h-[480px] rounded-full blur-[125px] opacity-30 dark:opacity-28"
-        style={{ background: 'radial-gradient(circle, var(--accent-teal), transparent 68%)' }}
+        className="aurora-orb-a absolute -top-16 left-[10%] w-[740px] h-[740px] rounded-full"
+        style={{ background: tealGrad }}
       />
       <div
-        className="aurora-orb-b absolute bottom-[6%] right-[16%] w-[460px] h-[460px] rounded-full blur-[130px] opacity-25 dark:opacity-24"
-        style={{ background: 'radial-gradient(circle, var(--accent-amber), transparent 68%)' }}
+        className="aurora-orb-b absolute -bottom-24 right-[8%] w-[720px] h-[720px] rounded-full"
+        style={{ background: amberGrad }}
       />
     </div>
   );

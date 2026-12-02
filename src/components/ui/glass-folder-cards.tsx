@@ -525,6 +525,18 @@ const FRONT_PATH =
 
 const MAX_VISIBLE = 4
 
+let gfStylesInjected = false
+function ensureGfStyles() {
+  if (gfStylesInjected || typeof document === "undefined") return
+  if (!document.getElementById("gf-styles")) {
+    const style = document.createElement("style")
+    style.id = "gf-styles"
+    style.textContent = GF_CSS
+    document.head.appendChild(style)
+  }
+  gfStylesInjected = true
+}
+
 const SAMPLE_FILES: FolderFile[] = [
   { name: "Cover — final", meta: "PNG · 4.8 MB", art: "ember" },
   { name: "Moodboard", meta: "24 images", art: "dusk" },
@@ -579,6 +591,10 @@ export default function GlassFolder({
   )
   const [menuOpen, setMenuOpen] = React.useState(false)
   const [entered, setEntered] = React.useState(!appear)
+
+  React.useLayoutEffect(() => {
+    ensureGfStyles()
+  }, [])
 
   const k = width / W
   const density = Math.min(1.5, Math.max(1, typeof window === "undefined" ? 1 : window.devicePixelRatio || 1)) * k
@@ -723,7 +739,6 @@ export default function GlassFolder({
       data-place={labelPlacement}
       style={{ width, height: (H + HEADROOM) * k, ...style }}
     >
-      <style>{GF_CSS}</style>
       <div className="gf-stage" style={{ transform: "translateY(" + HEADROOM * k + "px) scale(" + k + ")" }}>
         <div className="gf-tilt">
           <div className="gf-shadow" aria-hidden="true" />
@@ -789,7 +804,7 @@ export default function GlassFolder({
                 <>
                   {picture ? (
                     file.image ? (
-                      <img className="gf-sheet-art" src={file.image} alt="" width={SHEET_W} height={SHEET_H} draggable={false} />
+                      <img className="gf-sheet-art" src={file.image} alt="" width={SHEET_W} height={SHEET_H} loading="lazy" decoding="async" draggable={false} />
                     ) : (
                       <ArtCanvas
                         className="gf-sheet-art"

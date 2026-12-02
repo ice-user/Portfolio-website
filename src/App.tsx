@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowDown,
@@ -29,8 +29,6 @@ import {
 } from '@/data/profile';
 import { Navbar } from '@/components/Navbar';
 import { ResearchDossiersSection } from '@/components/ResearchDossiersSection';
-import { WorkDetailModal } from '@/components/WorkDetailModal';
-import { CommandPalette } from '@/components/CommandPalette';
 import { TopographyBackground } from '@/components/ui/backgrounds-topography';
 import {
   AmbientAurora,
@@ -39,6 +37,13 @@ import {
   ScrollProgressBar,
   SpotlightBentoCard,
 } from '@/components/ui/motion-primitives';
+
+const WorkDetailModal = lazy(() =>
+  import('@/components/WorkDetailModal').then((m) => ({ default: m.WorkDetailModal }))
+);
+const CommandPalette = lazy(() =>
+  import('@/components/CommandPalette').then((m) => ({ default: m.CommandPalette }))
+);
 
 const STACK_TAB_LABELS = ['Research', 'LLMs', 'ML', 'Systems'];
 
@@ -87,7 +92,10 @@ export function App() {
   return (
     <div id="top" className="relative min-h-screen flex flex-col">
       {/* FULL-PAGE INTERACTIVE TOPOGRAPHIC BACKGROUND */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
+      <div
+        className="fixed inset-0 z-0 pointer-events-none"
+        style={{ transform: 'translateZ(0)', contain: 'strict' }}
+      >
         <TopographyBackground
           lineColor={topoColor}
           levels={15}
@@ -606,19 +614,23 @@ export function App() {
         </section>
       </main>
 
-      {/* SPRING TECHNICAL BRIEF DRAWER */}
-      <WorkDetailModal item={selectedWork} onClose={() => setSelectedWork(null)} />
+      {/* LAZY-LOADED SPRING TECHNICAL BRIEF DRAWER */}
+      <Suspense fallback={null}>
+        <WorkDetailModal item={selectedWork} onClose={() => setSelectedWork(null)} />
+      </Suspense>
 
-      {/* COMMAND PALETTE */}
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        dark={dark}
-        onToggleDark={() => setDark((d) => !d)}
-        onSelectLens={setLens}
-        onSelectWork={setSelectedWork}
-        onCopyEmail={copyEmail}
-      />
+      {/* LAZY-LOADED COMMAND PALETTE */}
+      <Suspense fallback={null}>
+        <CommandPalette
+          open={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          dark={dark}
+          onToggleDark={() => setDark((d) => !d)}
+          onSelectLens={setLens}
+          onSelectWork={setSelectedWork}
+          onCopyEmail={copyEmail}
+        />
+      </Suspense>
     </div>
   );
 }

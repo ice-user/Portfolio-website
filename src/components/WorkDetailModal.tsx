@@ -64,10 +64,10 @@ export function WorkDetailModal({ item, onClose }: Props) {
         >
           <motion.div
             key={item.id}
-            initial={{ x: '100%', opacity: 0.6 }}
+            initial={{ x: '100%', opacity: 0.7 }}
             animate={{ x: 0, opacity: 1 }}
-            exit={{ x: '100%', opacity: 0.6 }}
-            transition={{ type: 'spring', stiffness: 310, damping: 32 }}
+            exit={{ x: '100%', opacity: 0.7 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 36 }}
             className="relative w-full max-w-2xl h-full overflow-y-auto bg-[var(--bg-solid)] border-l border-[var(--border-strong)] shadow-2xl p-6 sm:p-8 flex flex-col gap-6"
             onClick={(e) => e.stopPropagation()}
           >
@@ -153,10 +153,11 @@ export function WorkDetailModal({ item, onClose }: Props) {
                       key={activeMedia.src}
                       src={assetUrl(activeMedia.src)}
                       alt={activeMedia.alt}
+                      decoding="async"
                       initial={{ opacity: 0.25, scale: 0.99 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0.25 }}
-                      transition={{ duration: 0.2 }}
+                      transition={{ duration: 0.16 }}
                       className="w-full max-h-[380px] object-contain bg-black/5 dark:bg-black/35"
                     />
                   </AnimatePresence>

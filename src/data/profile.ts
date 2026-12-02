@@ -21,6 +21,7 @@ export interface BenchmarkBar {
 export interface ProjectMedia {
   label: string;
   src: string;
+  thumb?: string;
   alt: string;
   caption: string;
 }
@@ -201,19 +202,21 @@ export const WORK_ITEMS: WorkItem[] = [
     media: [
       {
         label: 'Physics-Refined TIR1',
-        src: '/images/projects/imd-tir1-refined.png',
+        src: '/images/projects/imd-tir1-refined.webp',
+        thumb: '/images/projects/imd-tir1-refined-thumb.webp',
         alt: 'INSAT-3DS TIR1 physics-refined wind barbs over Bay of Bengal cyclone on 27 Oct 2025',
         caption: 'INSAT-3DS TIR1 Physics-Refined AMVs · 27 Oct 2025 Bay of Bengal Cyclone',
       },
       {
         label: 'IMD Baseline AMVs',
-        src: '/images/projects/imd-tir1-baseline.png',
+        src: '/images/projects/imd-tir1-baseline.webp',
         alt: 'IMD operational TIR1 AMV wind vectors baseline on 27 Oct 2025',
         caption: 'IMD Operational AMV Baseline · 27 Oct 2025 (Comparison Reference)',
       },
       {
         label: 'Water-Vapour (WV)',
-        src: '/images/projects/imd-wv-refined.png',
+        src: '/images/projects/imd-wv-refined.webp',
+        thumb: '/images/projects/imd-wv-refined-thumb.webp',
         alt: 'INSAT-3DS water-vapour physics-refined wind barbs on 27 Oct 2025',
         caption: 'INSAT-3DS Water-Vapour (WV) Physics-Refined Wind Field · 5.2 m/s RMSVD',
       },
@@ -287,19 +290,21 @@ export const WORK_ITEMS: WorkItem[] = [
     media: [
       {
         label: 'Hindi Chat',
-        src: '/images/projects/sahayak-hindi-chat.png',
+        src: '/images/projects/sahayak-hindi-chat.webp',
+        thumb: '/images/projects/sahayak-hindi-chat-thumb.webp',
         alt: 'Sahayak multilingual Hindi welfare scheme eligibility chat interface',
         caption: 'Sahayak Hindi Chat · Deterministic Eligibility Verdicts (Zero Hallucinations)',
       },
       {
         label: 'Home UI',
-        src: '/images/projects/sahayak-home.png',
+        src: '/images/projects/sahayak-home.webp',
         alt: 'Sahayak landing page supporting English, Hindi, Hinglish, and Tamil',
         caption: 'Multilingual Interface · English, हिन्दी, Hinglish & தமிழ்',
       },
       {
         label: 'Rule Trace',
-        src: '/images/projects/sahayak-trace.png',
+        src: '/images/projects/sahayak-trace.webp',
+        thumb: '/images/projects/sahayak-trace-thumb.webp',
         alt: 'Sahayak deterministic rule-engine audit trace showing facts used and scheme checks',
         caption: 'Inspectable Rule Trace · Fixed Code Rules + 3.6 s Response Time',
       },
@@ -433,13 +438,15 @@ export const WORK_ITEMS: WorkItem[] = [
     media: [
       {
         label: 'Ticket Inbox',
-        src: '/images/projects/triage-inbox.png',
+        src: '/images/projects/triage-inbox.webp',
+        thumb: '/images/projects/triage-inbox-thumb.webp',
         alt: 'Triage Desk IT ticket inbox with auto-routing labels, AI draft reply, and activity audit log',
         caption: 'Triage Desk Inbox · 20 ms CPU Auto-Routing + Multi-Agent Escalation',
       },
       {
         label: 'System & Eval',
-        src: '/images/projects/triage-about.png',
+        src: '/images/projects/triage-about.webp',
+        thumb: '/images/projects/triage-about-thumb.webp',
         alt: 'Triage Desk architecture and grouped cross-validation accuracy overview',
         caption: '4-Stage Routing Cascade & Grouped-CV Evaluation Benchmarks',
       },

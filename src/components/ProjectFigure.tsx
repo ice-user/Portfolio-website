@@ -22,10 +22,11 @@ export function ProjectFigure({ item, compact = false }: Props) {
         }`}
       >
         <img
-          src={assetUrl(lead.src)}
+          src={assetUrl(compact && lead.thumb ? lead.thumb : lead.src)}
           alt={lead.alt}
           loading="lazy"
-          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
+          decoding="async"
+          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
         />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
         <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
